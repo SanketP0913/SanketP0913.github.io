@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sanket Patil</title>
+<meta name="description" content="Sanket Patil — Forward Deployed Engineer building production GenAI, RAG, and multi-agent systems.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root{
+    --bg:#EEF0E9;
+    --surface:#E4E7DD;
+    --surface-2:#DBDFD2;
+    --ink:#1B241F;
+    --ink-soft:#4E594F;
+    --ink-faint:#7C8A7C;
+    --line:rgba(27,36,31,0.15);
+    --line-strong:rgba(27,36,31,0.28);
+    --accent:#2E6E5B;
+    --accent-strong:#1F5344;
+    --accent-ink:#F4F7F1;
+    --accent-2:#C1782E;
+    --shadow:rgba(27,36,31,0.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#10140F;
+      --surface:#171C15;
+      --surface-2:#1E241C;
+      --ink:#E8ECE2;
+      --ink-soft:#AAB6A5;
+      --ink-faint:#79867B;
+      --line:rgba(232,236,226,0.14);
+      --line-strong:rgba(232,236,226,0.26);
+      --accent:#5CB79A;
+      --accent-strong:#7ED0B4;
+      --accent-ink:#0B1410;
+      --accent-2:#E2A05C;
+      --shadow:rgba(0,0,0,0.45);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#10140F;
+    --surface:#171C15;
+    --surface-2:#1E241C;
+    --ink:#E8ECE2;
+    --ink-soft:#AAB6A5;
+    --ink-faint:#79867B;
+    --line:rgba(232,236,226,0.14);
+    --line-strong:rgba(232,236,226,0.26);
+    --accent:#5CB79A;
+    --accent-strong:#7ED0B4;
+    --accent-ink:#0B1410;
+    --accent-2:#E2A05C;
+    --shadow:rgba(0,0,0,0.45);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Source Sans 3", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size:1.05rem;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3{
+    font-family:"Fraunces", Georgia, "Times New Roman", serif;
+    font-weight:600;
+    text-wrap:balance;
+    margin:0;
+    color:var(--ink);
+  }
+
+  .mono{ font-family:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+  a{ color:inherit; }
+
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 32px; }
+  @media (max-width:640px){ .wrap{ padding:0 20px; } }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 32px; max-width:1080px; margin:0 auto;
+  }
+  .nav-name{
+    font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--ink); text-decoration:none; font-weight:600;
+  }
+  .nav-links{ display:flex; gap:28px; list-style:none; margin:0; padding:0; }
+  .nav-links a{
+    font-size:0.82rem; letter-spacing:0.05em; text-transform:uppercase;
+    text-decoration:none; color:var(--ink-soft);
+    border-bottom:1px solid transparent; padding-bottom:2px;
+    transition:color .15s ease, border-color .15s ease;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{ color:var(--accent-strong); border-color:var(--accent-strong); }
+  .nav-icons{ display:flex; gap:16px; align-items:center; }
+  .nav-icons a{
+    color:var(--ink-soft); display:flex; padding:4px; border-radius:4px;
+    transition:color .15s ease, background .15s ease;
+  }
+  .nav-icons a:hover, .nav-icons a:focus-visible{ color:var(--accent-strong); background:var(--surface-2); }
+  .nav-icons svg{ width:18px; height:18px; }
+  @media (max-width:760px){ .nav-links{ display:none; } }
+
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--accent-strong); outline-offset:2px; }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding:76px 0 56px; }
+  .hero-grid{
+    display:grid; grid-template-columns:1.15fr 1fr; gap:56px; align-items:center;
+  }
+  @media (max-width:860px){ .hero-grid{ grid-template-columns:1fr; gap:40px; } }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--accent-strong); font-weight:600; margin-bottom:18px;
+  }
+  .eyebrow::before{ content:""; width:8px; height:8px; background:var(--accent); display:inline-block; }
+  .hero h1{ font-size:clamp(2.6rem, 6vw, 4.6rem); line-height:1.02; letter-spacing:-0.01em; }
+  .hero-role{
+    font-family:"Fraunces", serif; font-style:italic; font-weight:500;
+    color:var(--ink-soft); font-size:clamp(1.15rem, 2vw, 1.5rem); margin-top:10px;
+  }
+  .hero-summary{ margin-top:22px; max-width:56ch; color:var(--ink-soft); font-size:1.05rem; }
+  .hero-tags{ display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
+  .hero-tag{
+    font-size:0.78rem; letter-spacing:0.03em; padding:6px 10px;
+    border:1px solid var(--line-strong); border-radius:4px; color:var(--ink-soft);
+  }
+  .hero-actions{ display:flex; flex-wrap:wrap; gap:14px; margin-top:32px; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; padding:12px 20px;
+    font-size:0.92rem; font-weight:600; text-decoration:none; border-radius:4px;
+    border:1px solid transparent;
+    transition:transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn-primary{ background:var(--accent); color:var(--accent-ink); }
+  .btn-primary:hover{ background:var(--accent-strong); transform:translateY(-1px); }
+  .btn-ghost{ border-color:var(--line-strong); color:var(--ink); }
+  .btn-ghost:hover{ border-color:var(--accent-strong); color:var(--accent-strong); transform:translateY(-1px); }
+
+  /* hero photo */
+  .photo-card{
+    background:var(--surface); border:1px solid var(--line);
+    padding:10px 10px 16px; max-width:380px; margin-left:auto;
+  }
+  .photo-frame{ aspect-ratio:4/5; overflow:hidden; background:var(--surface-2); }
+  .photo-frame img{
+    width:100%; height:100%; object-fit:cover; display:block;
+    filter:saturate(0.94) contrast(1.03);
+  }
+  .photo-caption{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-top:14px; padding-top:12px; border-top:1px solid var(--line);
+    font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-faint);
+  }
+  .photo-caption b{ color:var(--accent-2); font-weight:600; }
+  @media (max-width:860px){ .photo-card{ margin-left:0; max-width:320px; } }
+
+  /* about visual (chart) */
+  .about-visual{ display:flex; flex-direction:column; gap:26px; }
+  .chart-card{ background:var(--surface); border:1px solid var(--line); padding:22px 22px 16px; }
+  .chart-card svg{ width:100%; height:auto; display:block; }
+  .chart-caption{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-top:12px; padding-top:12px; border-top:1px solid var(--line);
+    font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-faint);
+  }
+  .chart-caption b{ color:var(--accent-2); font-weight:600; }
+  .fit-line{
+    stroke:var(--accent); stroke-width:2.5; fill:none;
+    stroke-dasharray:520; stroke-dashoffset:520;
+    animation:draw 1.4s ease forwards .2s;
+  }
+  @media (prefers-reduced-motion: reduce){ .fit-line{ animation:none; stroke-dashoffset:0; } }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  .pt{ fill:var(--ink-faint); opacity:0.55; }
+  .pt-hi{ fill:var(--accent-2); opacity:1; }
+  .grid-line{ stroke:var(--line); stroke-width:1; }
+  .axis-line{ stroke:var(--line-strong); stroke-width:1; }
+
+  /* ---------- SECTIONS ---------- */
+  section{ padding:64px 0; border-top:1px solid var(--line); }
+  .section-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:36px; }
+  .section-num{ font-size:0.8rem; color:var(--ink-faint); }
+  .section-head h2{ font-size:clamp(1.5rem,3vw,2rem); }
+
+  /* ---------- STATS ---------- */
+  .stats{ display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); }
+  .stat{ padding:26px 22px; border-left:1px solid var(--line); }
+  .stat:first-child{ border-left:none; }
+  .stat-num{
+    font-family:"Fraunces", serif; font-size:clamp(1.8rem,3vw,2.4rem); font-weight:600;
+    color:var(--accent-strong); font-variant-numeric:tabular-nums;
+  }
+  .stat-label{ margin-top:6px; font-size:0.85rem; color:var(--ink-soft); max-width:20ch; }
+  @media (max-width:700px){
+    .stats{ grid-template-columns:repeat(2,1fr); }
+    .stat:nth-child(3){ border-left:none; }
+    .stat:nth-child(odd){ border-left:none; }
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-body{ display:grid; grid-template-columns:1fr 1.4fr; gap:48px; }
+  @media (max-width:760px){ .about-body{ grid-template-columns:1fr; gap:24px; } }
+  .about-lede{
+    font-family:"Fraunces", serif; font-size:1.4rem; line-height:1.4;
+    color:var(--ink); font-weight:500;
+  }
+  .about-detail p{ color:var(--ink-soft); margin:0 0 16px; max-width:62ch; }
+  .about-detail p:last-child{ margin-bottom:0; }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:28px 40px; }
+  @media (max-width:700px){ .skills-grid{ grid-template-columns:1fr; } }
+  .skill-cat h3{
+    font-family:"IBM Plex Mono", monospace; font-size:0.78rem; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--ink-faint); font-weight:600; margin-bottom:12px;
+  }
+  .skill-tags{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tag{
+    font-family:"IBM Plex Mono", monospace; font-size:0.8rem; padding:6px 10px;
+    background:var(--surface); border:1px solid var(--line); border-radius:4px; color:var(--ink);
+  }
+
+  /* ---------- EXPERIENCE ---------- */
+  .timeline{ position:relative; }
+  .job{ position:relative; padding:0 0 40px 32px; border-left:2px solid var(--line); }
+  .job:last-child{ padding-bottom:0; }
+  .job::before{
+    content:""; position:absolute; left:-7px; top:4px; width:12px; height:12px;
+    background:var(--bg); border:2px solid var(--accent); transform:rotate(45deg);
+  }
+  .job-head{
+    display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between;
+    gap:8px 20px; margin-bottom:6px;
+  }
+  .job-title{ font-size:1.1rem; font-weight:600; color:var(--ink); }
+  .job-org{ color:var(--accent-strong); font-weight:600; }
+  .job-date{
+    font-family:"IBM Plex Mono", monospace; font-size:0.8rem; color:var(--ink-faint);
+    font-variant-numeric:tabular-nums; white-space:nowrap;
+  }
+  .job-loc{ font-size:0.85rem; color:var(--ink-faint); margin-bottom:10px; }
+  .job ul{ margin:0; padding-left:20px; color:var(--ink-soft); }
+  .job li{ margin-bottom:6px; }
+  .job li::marker{ color:var(--accent-2); }
+
+  /* ---------- PROJECTS ---------- */
+  .projects{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  @media (max-width:900px){ .projects{ grid-template-columns:1fr; } }
+  .project{
+    background:var(--bg); padding:26px 24px; border-top:2px solid var(--accent-2);
+    display:flex; flex-direction:column; gap:12px; transition:background .15s ease;
+  }
+  .project:hover{ background:var(--surface); }
+  .project-year{
+    font-family:"IBM Plex Mono", monospace; font-size:0.75rem; color:var(--ink-faint);
+    font-variant-numeric:tabular-nums;
+  }
+  .project h3{ font-size:1.15rem; line-height:1.3; }
+  .project p{ color:var(--ink-soft); font-size:0.94rem; margin:0; flex-grow:1; }
+  .project-badge{
+    display:inline-flex; align-self:flex-start; font-size:0.72rem; letter-spacing:0.03em;
+    padding:4px 9px; margin-bottom:2px; background:var(--surface-2); color:var(--accent-strong);
+    border-radius:4px; font-weight:600;
+  }
+  .project-tags{ display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:10px; }
+  .project-tags span{ font-family:"IBM Plex Mono", monospace; font-size:0.72rem; color:var(--ink-faint); }
+  .project-tags span:not(:last-child)::after{ content:"·"; margin-left:6px; color:var(--line-strong); }
+
+  /* ---------- EDUCATION ---------- */
+  .edu{
+    display:grid; grid-template-columns:1fr 1fr; gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  @media (max-width:700px){ .edu{ grid-template-columns:1fr; } }
+  .edu-item{ background:var(--bg); padding:24px; }
+  .edu-item h3{ font-size:1.05rem; margin-bottom:4px; }
+  .edu-org{ color:var(--accent-strong); font-weight:600; font-size:0.95rem; }
+  .edu-meta{
+    display:flex; justify-content:space-between; gap:12px; font-size:0.82rem;
+    color:var(--ink-faint); margin:8px 0 12px; font-family:"IBM Plex Mono", monospace;
+  }
+  .edu-item p{ margin:0; color:var(--ink-soft); font-size:0.9rem; }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  .contact{ text-align:left; }
+  .contact h2{ font-size:clamp(2rem,4vw,3rem); max-width:16ch; }
+  .contact-sub{ color:var(--ink-soft); max-width:50ch; margin-top:14px; }
+  .contact-links{ display:flex; flex-wrap:wrap; gap:16px; margin-top:32px; }
+  footer{
+    border-top:1px solid var(--line); padding:28px 0 40px;
+    display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between;
+    font-size:0.8rem; color:var(--ink-faint);
+  }
+  footer a{ color:var(--ink-faint); text-decoration:none; }
+  footer a:hover{ color:var(--accent-strong); }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-name" href="#top">Sanket Patil</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-icons">
+      <a href="https://github.com/SanketP0913" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.1c-3.2.7-3.88-1.36-3.88-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.97.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.12 3.06.74.8 1.18 1.83 1.18 3.09 0 4.43-2.7 5.4-5.27 5.69.42.36.78 1.07.78 2.16v3.2c0 .3.2.66.79.55A10.51 10.51 0 0 0 23.5 12c0-6.27-5.23-11.5-11.5-11.5Z"/></svg>
+      </a>
+      <a href="https://linkedin.com/in/sanket-patil" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM.5 8.75h8.9V23.5H.5V8.75Zm14.05 0h8.55v2.02h.12c.86-1.55 2.96-3.18 6.09-3.18 6.52 0 7.72 4.05 7.72 9.32V23.5h-8.9v-6.86c0-1.64-.03-3.75-2.4-3.75-2.41 0-2.78 1.79-2.78 3.63v6.98h-8.9V8.75Z" transform="scale(0.76)"/></svg>
+      </a>
+      <a href="mailto:sankettpatil1309@gmail.com" aria-label="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+  <header class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Forward Deployed Engineer &middot; Generative AI &amp; Agentic Systems</div>
+        <h1>Sanket<br>Patil</h1>
+        <p class="hero-role">Production GenAI, RAG, and multi-agent systems &mdash; scoped with clients, shipped to production.</p>
+        <p class="hero-summary">Forward Deployed AI Engineer with 3+ years building and deploying Generative AI, LLM, RAG, and multi-agent systems for enterprise and healthcare clients. 10+ GenAI proof-of-concepts across 4+ client engagements &mdash; with 45% fewer inaccurate LLM responses, 18% better retrieval accuracy, and 500,000+ healthcare records processed at 99.9% availability under HIPAA.</p>
+        <div class="hero-tags">
+          <span class="hero-tag">Maryland, USA</span>
+          <span class="hero-tag">Open to relocation</span>
+          <span class="hero-tag">Healthcare &middot; HIPAA</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">View projects</a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <div class="photo-frame">
+          <img src="photo.jpg" alt="Portrait of Sanket Patil outdoors near Harpers Ferry" width="900" height="1125" onerror="this.closest('.photo-frame').style.display='none'">
+        </div>
+        <div class="photo-caption">
+          <span>Sanket Patil</span>
+          <span><b>MD</b> &middot; open to relocation</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section aria-label="Impact at a glance">
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-num">45%</div>
+          <div class="stat-label">fewer inaccurate LLM responses</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">18%</div>
+          <div class="stat-label">lift in document retrieval accuracy</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">500K+</div>
+          <div class="stat-label">healthcare records at 99.9% availability</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">10+</div>
+          <div class="stat-label">GenAI proof-of-concepts delivered</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about-body">
+      <div class="about-visual">
+        <p class="about-lede">I sit between client stakeholders and production code &mdash; turning messy enterprise problems into GenAI systems that are grounded, evaluated, and compliant.</p>
+        <div class="chart-card" role="img" aria-label="Scatter plot with an upward-fitted trend line, illustrating retrieval accuracy climbing across iterations">
+          <svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg">
+            <line class="grid-line" x1="40" y1="80" x2="390" y2="80"/>
+            <line class="grid-line" x1="40" y1="140" x2="390" y2="140"/>
+            <line class="grid-line" x1="40" y1="200" x2="390" y2="200"/>
+            <line class="axis-line" x1="40" y1="20" x2="40" y2="260"/>
+            <line class="axis-line" x1="40" y1="260" x2="390" y2="260"/>
+            <path class="fit-line" d="M46,246 C140,215 260,150 384,64"/>
+            <circle class="pt" cx="60" cy="230" r="4"/>
+            <circle class="pt" cx="85" cy="205" r="4"/>
+            <circle class="pt" cx="100" cy="216" r="4"/>
+            <circle class="pt" cx="120" cy="190" r="4"/>
+            <circle class="pt" cx="140" cy="201" r="4"/>
+            <circle class="pt" cx="160" cy="175" r="4"/>
+            <circle class="pt" cx="180" cy="166" r="4"/>
+            <circle class="pt" cx="195" cy="181" r="4"/>
+            <circle class="pt" cx="210" cy="151" r="4"/>
+            <circle class="pt" cx="230" cy="146" r="4"/>
+            <circle class="pt" cx="250" cy="131" r="4"/>
+            <circle class="pt" cx="265" cy="150" r="4"/>
+            <circle class="pt" cx="280" cy="116" r="4"/>
+            <circle class="pt" cx="300" cy="101" r="4"/>
+            <circle class="pt" cx="320" cy="96" r="4"/>
+            <circle class="pt" cx="335" cy="111" r="4"/>
+            <circle class="pt-hi" cx="365" cy="70" r="5.5"/>
+          </svg>
+          <div class="chart-caption">
+            <span>Retrieval accuracy &middot; by iteration</span>
+            <span><b>+18%</b> vs. baseline</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-detail">
+        <p>At Cognizant, I design and deploy multi-agent healthcare workflows with LangGraph and CrewAI across 4+ client engagements &mdash; matching models like GPT-5 and Claude to each client's cloud commitment, and building RAG pipelines on Pinecone, Neo4j, pgvector, and GraphRAG that lifted retrieval accuracy by 18%.</p>
+        <p>Reliability is the job: I wrap every model I ship in guardrails and evaluation (Guardrails AI, NVIDIA NeMo Guardrails, Ragas, TruLens), which cut inaccurate responses by 45%. Before Cognizant, I spent two and a half years at Accenture building FastAPI services, CI/CD pipelines, and early LLM solutions for enterprise applications.</p>
+        <p>I hold an M.P.S. in Data Science from UMBC and have co-authored two peer-reviewed papers on clinical risk prediction.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head"><h2>Skills</h2></div>
+      <div class="skills-grid">
+        <div class="skill-cat">
+          <h3>Languages &amp; Backend</h3>
+          <div class="skill-tags">
+            <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">FastAPI</span><span class="tag">REST APIs</span><span class="tag">API Integration</span><span class="tag">Microservices</span><span class="tag">Async Programming</span>
+          </div>
+        </div>
+        <div class="skill-cat">
+          <h3>Generative AI &amp; LLMs</h3>
+          <div class="skill-tags">
+            <span class="tag">GPT-5</span><span class="tag">Claude</span><span class="tag">Gemini</span><span class="tag">DeepSeek</span><span class="tag">Llama</span><span class="tag">Azure OpenAI</span><span class="tag">AWS Bedrock</span><span class="tag">Claude API</span><span class="tag">Prompt Engineering</span>
+          </div>
+        </div>
+        <div class="skill-cat">
+          <h3>Agentic AI &amp; Frameworks</h3>
+          <div class="skill-tags">
+            <span class="tag">LangGraph</span><span class="tag">CrewAI</span><span class="tag">LangChain</span><span class="tag">LlamaIndex</span><span class="tag">Multi-Agent Systems</span><span class="tag">Claude Skills</span>
+          </div>
+        </div>
+        <div class="skill-cat">
+          <h3>RAG &amp; Retrieval</h3>
+          <div class="skill-tags">
+            <span class="tag">RAG</span><span class="tag">GraphRAG</span><span class="tag">CRAG</span><span class="tag">Self-RAG</span><span class="tag">Semantic Search</span><span class="tag">Text-to-SQL</span><span class="tag">Pinecone</span><span class="tag">Neo4j</span><span class="tag">pgvector</span>
+          </div>
+        </div>
+        <div class="skill-cat">
+          <h3>LLM Evaluation &amp; Guardrails</h3>
+          <div class="skill-tags">
+            <span class="tag">Ragas</span><span class="tag">TruLens</span><span class="tag">Guardrails AI</span><span class="tag">NVIDIA NeMo Guardrails</span><span class="tag">Model Evaluation</span><span class="tag">Hallucination Reduction</span>
+          </div>
+        </div>
+        <div class="skill-cat">
+          <h3>Cloud, DevOps &amp; Data</h3>
+          <div class="skill-tags">
+            <span class="tag">AWS</span><span class="tag">Azure</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Terraform</span><span class="tag">Jenkins</span><span class="tag">GitHub Actions</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">PySpark</span>
+          </div>
+        </div>
+        <div class="skill-cat">
+          <h3>Security &amp; Compliance</h3>
+          <div class="skill-tags">
+            <span class="tag">HIPAA</span><span class="tag">PHI Masking</span><span class="tag">RBAC</span><span class="tag">Secure API Integration</span><span class="tag">Healthcare Data</span>
+          </div>
+        </div>
+        <div class="skill-cat">
+          <h3>Engineering &amp; Delivery</h3>
+          <div class="skill-tags">
+            <span class="tag">Git</span><span class="tag">PyTest</span><span class="tag">Claude Code CLI</span><span class="tag">GitHub Copilot</span><span class="tag">Agile</span><span class="tag">Technical Discovery</span><span class="tag">PoC Delivery</span><span class="tag">Solution Architecture</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head"><h2>Experience</h2></div>
+      <div class="timeline">
+        <div class="job">
+          <div class="job-head">
+            <span><span class="job-title">Forward Deployed Engineer (Gen AI)</span> &mdash; <span class="job-org">Cognizant (Healthcare)</span></span>
+            <span class="job-date">Jan 2026 &ndash; Present</span>
+          </div>
+          <div class="job-loc">USA</div>
+          <ul>
+            <li>Designed and deployed multi-agent healthcare workflows across 4+ client engagements using LangGraph and CrewAI, selecting models (GPT-5, Claude Opus 4.8) to match each client's cloud commitment and reducing manual clinical and administrative effort.</li>
+            <li>Built RAG pipelines with Pinecone, Neo4j, pgvector, GraphRAG, and the Claude API, improving document retrieval accuracy by 18% and cutting search response time by 20%.</li>
+            <li>Developed Python and FastAPI backend services, containerized with Docker and Kubernetes on AWS Bedrock and Azure OpenAI, shortening deployment cycles and lowering inference costs.</li>
+            <li>Implemented LLM evaluation and guardrails (Guardrails AI, NVIDIA NeMo Guardrails, Ragas, TruLens) across GPT-5, Claude, Gemini, DeepSeek, and Llama, cutting inaccurate responses by 45% and raising output consistency by 26%.</li>
+            <li>Partnered with client stakeholders, solution architects, and product teams to deliver 10+ GenAI proof-of-concepts, using Claude Code CLI and GitHub Copilot to cut solution evaluation time by 35%.</li>
+            <li>Integrated AI into existing healthcare platforms with FastAPI, PHI masking, secure APIs, and Claude Skills, processing 500,000+ healthcare records at 99.9% availability with full HIPAA compliance.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="job-head">
+            <span><span class="job-title">Machine Learning Engineer</span> &mdash; <span class="job-org">Accenture</span></span>
+            <span class="job-date">Jan 2022 &ndash; Jun 2024</span>
+          </div>
+          <div class="job-loc">India</div>
+          <ul>
+            <li>Built Python and FastAPI backend services on PostgreSQL and MongoDB, delivering REST APIs that handled ~1.5 million requests per month for enterprise applications.</li>
+            <li>Automated cloud-native deployments on AWS and Azure with Docker, Kubernetes, Jenkins, and GitHub Actions CI/CD pipelines, reducing release time by 25%.</li>
+            <li>From 2023, developed LLM-powered solutions with Azure OpenAI, LangChain, LlamaIndex, and Pinecone for semantic search, RAG, and Text-to-SQL, reducing manual research effort by 45%.</li>
+            <li>Collaborated with engineers, data scientists, product managers, and QA to ship 15+ production applications, contributing to architecture design, code reviews, testing, and release planning; enforced RBAC and PyTest standards.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head"><h2>Projects</h2></div>
+      <div class="projects">
+        <div class="project">
+          <span class="project-year mono">Recent</span>
+          <span class="project-badge">8-agent system</span>
+          <h3>Multi-Cloud AI Agent for Ticket Resolution</h3>
+          <p>An 8-agent LangGraph system on AWS Bedrock and Azure AI that automates support-ticket resolution. Pinecone hybrid retrieval over 6,347 documentation chunks, with CRAG and Self-RAG to ground answers and reject low-confidence retrievals. Productionized with FastAPI, Terraform, PostgreSQL, 50 PyTest tests, and BigQuery/Grafana monitoring.</p>
+          <div class="project-tags"><span>LangGraph</span><span>AWS Bedrock</span><span>Azure AI</span><span>Pinecone</span><span>Terraform</span><span>FastAPI</span></div>
+        </div>
+        <div class="project">
+          <span class="project-year mono">2023 &ndash; 2024</span>
+          <span class="project-badge">2nd place &middot; national expo</span>
+          <h3>Integrated HealthRisk</h3>
+          <p>An end-to-end clinical ML classification pipeline that predicts cardiovascular risk in cancer patients, deployed via Flask for real-time clinician risk scoring. Led a 4-member team over 4 months, won 2nd place at a national project expo, and co-authored two peer-reviewed papers.</p>
+          <div class="project-tags"><span>Python</span><span>Scikit-Learn</span><span>Flask</span></div>
+        </div>
+        <div class="project">
+          <span class="project-year mono">2024</span>
+          <span class="project-badge">distributed systems</span>
+          <h3>Shipping Route Optimization</h3>
+          <p>A distributed PySpark optimization system for large-scale shipping network graphs, combining Ant Colony Optimization and Genetic Algorithms to find cost-efficient multi-node logistics routes, with both algorithms benchmarked for scalability.</p>
+          <div class="project-tags"><span>Apache Spark</span><span>PySpark</span><span>ACO</span><span>Genetic Algorithm</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="section-head"><h2>Education</h2></div>
+      <div class="edu">
+        <div class="edu-item">
+          <h3>M.P.S. in Data Science</h3>
+          <div class="edu-org">University of Maryland, Baltimore County</div>
+          <div class="edu-meta"><span>Baltimore, MD</span><span>GPA 3.85/4.0 &middot; Aug 2024 &ndash; May 2026</span></div>
+          <p>Coursework: Machine Learning, Big Data Processing, Data Management, Data Science Ethics &amp; Law.</p>
+        </div>
+        <div class="edu-item">
+          <h3>B.E. in Computer Science Engineering</h3>
+          <div class="edu-org">Dr. D.Y. Patil Institute of Technology</div>
+          <div class="edu-meta"><span>Pune, India</span><span>GPA 8.75/10 &middot; Sep 2020 &ndash; May 2024</span></div>
+          <p>Foundation in algorithms, systems, and software engineering ahead of specializing in data science.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Let's put AI into production.</h2>
+      <p class="contact-sub">Open to Forward Deployed, AI/ML, and Generative AI engineering roles &mdash; reach out directly, or find the code on GitHub and the rest of the story on LinkedIn.</p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:sankettpatil1309@gmail.com">sankettpatil1309@gmail.com</a>
+        <a class="btn btn-ghost" href="https://linkedin.com/in/sanket-patil" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/SanketP0913" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    <span>&copy; 2026 Sanket Patil.</span>
+    <span>Built with Fraunces, Source Sans 3 &amp; IBM Plex Mono.</span>
+  </footer>
+</main>
+
+</body>
+</html>
